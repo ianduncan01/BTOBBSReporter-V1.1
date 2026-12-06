@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ST4364 BBS Late Visit &amp; Comparison Report — 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #cbd5e1;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+      padding: 11mm 12mm;
+      box-sizing: border-box;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .a4-page {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 8mm 10mm !important;
+        box-shadow: none !important;
+        page-break-after: always;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="pb-10">
+
+  <!-- Top Action Toolbar (Hidden when printing/saving PDF) -->
+  <div class="no-print sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-700 px-4 py-2.5 shadow-md">
+    <div class="max-w-[210mm] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="bg-blue-600 text-white text-[10px] font-black uppercase px-2 py-0.5 rounded">A4 Portrait Report</span>
+        <span class="text-xs sm:text-sm font-bold">ST4364 · BTO BBS 2026 Annual Summary (Early &amp; Late Visits)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggle-chart-mode" onclick="toggleChartStackMode()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold px-3 py-1.5 rounded-lg">
+          Chart: Early vs Late Clustered
+        </button>
+        <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-lg shadow-xs">
+          Print / Save as A4 PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 1: SUMMARY, BOTH VISITS METADATA, HABITAT PIE, MAP & CLUSTERED BAR CHART -->
+  <div class="a4-page flex flex-col justify-between">
+    <div class="space-y-2.5">
+      <!-- Report Header -->
+      <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2">
+        <div class="flex items-center gap-3">
+          <svg class="w-14 h-10 shrink-0" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="42" cy="40" r="28" stroke="#1e293b" stroke-width="4.5" fill="#ffffff"/>
+            <circle cx="78" cy="40" r="28" stroke="#1e293b" stroke-width="4.5" fill="#ffffff"/>
+            <path d="M56 17C58.5 19.5 61.5 19.5 64 17" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M48 25C41 25 36 30 36 37C36 45 41 51 49 53L54 45L52 28C51 26 49.5 25 48 25Z" fill="#8c735b"/>
+            <path d="M40 37C40 43 44 48 49 50L51 35C47 34 42 35 40 37Z" fill="#e7dfd5"/>
+            <path d="M36 33L29 34.5L36 36.5Z" fill="#1e293b"/>
+            <circle cx="41.5" cy="31.5" r="1.8" fill="#0f172a"/>
+            <path d="M66 24C57 24 51 31 51 40C51 48 56 54 64 56L84 65L88 61L71 45C73 41 74 36 73 31C72 26 69.5 24 66 24Z" fill="#0f172a"/>
+            <path d="M53 41C53 48 58 53 64 55L68 44C63 42 57 41 53 41Z" fill="#ffffff"/>
+            <path d="M62 41L71 44L68 49L60 45Z" fill="#ffffff"/>
+            <path d="M73 32L81 33.5L73 35.5Z" fill="#0f172a"/>
+            <circle cx="67.5" cy="31" r="2.2" fill="#ffffff"/>
+            <circle cx="67.8" cy="31" r="1.2" fill="#0f172a"/>
+            <path d="M34 61L68 74M41 56L48 66M51 54L47 67M58 55L54 69" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="text-[10px] font-black uppercase tracking-widest text-emerald-700">ID Birding · BTO Breeding Bird Survey (BBS)</div>
+            <h1 class="text-xl font-black text-slate-900 leading-tight">2026 Annual &amp; Multi-Visit Summary: ST4364</h1>
+            <p class="text-[11px] font-semibold text-slate-600">Site: Congresbury &middot; Surveyor: ID Birding &middot; Combined Early &amp; Late Season Report</p>
+          </div>
+        </div>
+        <div class="text-right bg-slate-900 text-white px-3 py-2 rounded-xl">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">2026 Season</div>
+          <div class="text-base font-black leading-tight text-emerald-400">32 Species</div>
+          <div class="text-[10px] font-bold text-slate-300 mt-0.5">Early: 150 · Late: 164</div>
+        </div>
+      </div>
+
+      <!-- Dual-Visit Dates, Timings & Weather Strip (Early & Late) -->
+      <div class="grid grid-cols-2 gap-2.5 text-[10.5px]">
+        <div class="bg-emerald-50/60 border border-emerald-300 rounded-xl p-2">
+          <div class="flex items-center justify-between border-b border-emerald-200 pb-1 mb-1">
+            <span class="font-black uppercase tracking-wider text-emerald-900 text-[9.5px]">Early Visit · 29 Nov 2026</span>
+            <span class="font-extrabold text-emerald-800">150 birds · 27 spp.</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1 text-slate-800">
+            <div><span class="text-slate-500 font-bold">T1:</span> <strong>13:15 – 14:20</strong> (65m)</div>
+            <div><span class="text-slate-500 font-bold">T2:</span> <strong>14:21 – --:--</strong></div>
+            <div class="col-span-2"><span class="text-slate-500 font-bold">Weather (C/R/W/V):</span> <strong>2 / 1 / 2 / 1</strong> (Partly cloudy, dry, light breeze, good vis)</div>
+          </div>
+        </div>
+
+        <div class="bg-blue-50/60 border border-blue-300 rounded-xl p-2">
+          <div class="flex items-center justify-between border-b border-blue-200 pb-1 mb-1">
+            <span class="font-black uppercase tracking-wider text-blue-900 text-[9.5px]">Late Visit · Synthetic Late Run</span>
+            <span class="font-extrabold text-blue-800">164 birds · 31 spp.</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1 text-slate-800">
+            <div><span class="text-slate-500 font-bold">T1:</span> <strong>06:20 – 07:18</strong> (58m)</div>
+            <div><span class="text-slate-500 font-bold">T2:</span> <strong>07:22 – 08:21</strong> (59m)</div>
+            <div class="col-span-2"><span class="text-slate-500 font-bold">Weather (C/R/W/V):</span> <strong>1 / 1 / 1 / 1</strong> (Clear skies, dry, calm air, excellent vis)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive Summary (with Seasonal Change Analysis) & Comparative Weather Narrative -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="col-span-2 bg-slate-50 border border-slate-300 rounded-xl p-2.5">
+          <div class="text-[10px] font-black uppercase tracking-wider text-slate-900 mb-1">Executive Summary &amp; Seasonal Change Narrative</div>
+          <p class="text-[10px] leading-snug text-slate-800">
+            Across both 2026 visits to <strong>ST4364 (Congresbury)</strong>, a combined total of <strong>32 species</strong> were recorded,
+            rising from <strong>150 birds (27 spp.) on the Early visit</strong> to <strong>164 birds (31 spp.) on the Late visit (+9.3%)</strong>.
+            <strong>Significant seasonal shifts</strong> included the arrival of five summer migrants absent on the Early run
+            —<strong>Swallow (6)</strong>, <strong>Swift (5)</strong>, <strong>Chiffchaff (4)</strong>, <strong>Blackcap (3)</strong>, and
+            <strong>Whitethroat (2)</strong>—alongside post-breeding flock growth in <strong>Starling (16 &rarr; 24; +50%)</strong>,
+            <strong>Blue Tit (13 &rarr; 16)</strong>, and <strong>Goldfinch (6 &rarr; 9)</strong>. Conversely, open-field gull counts declined
+            (<strong>Black-headed Gull 15 &rarr; 6; &minus;60%</strong>) and winter-lingering <strong>Redwing (1 &rarr; 0)</strong> departed.
+          </p>
+        </div>
+
+        <div class="col-span-1 bg-sky-50/70 border border-sky-300 rounded-xl p-2.5">
+          <div class="text-[10px] font-black uppercase tracking-wider text-sky-900 mb-1">Weather Conditions (Both Visits)</div>
+          <p class="text-[10px] leading-snug text-slate-800">
+            <strong>Early (2/1/2/1):</strong> Partly cloudy (33–66%), completely dry, light-to-moderate breeze, and good visibility.<br/>
+            <strong>Late (1/1/1/1):</strong> Bright, clear skies (&lt;33%), dry throughout, calm air ideal for distant warbler song, and excellent visibility.
+          </p>
+        </div>
+      </div>
+
+      <!-- Middle Row: Static Habitat Distribution Pie Chart + OS Square Transect Map -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Static Habitat Pie Chart Card -->
+        <div class="border border-slate-300 rounded-xl p-2.5 bg-white">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-xs font-black uppercase tracking-wide text-slate-900">Habitat Distribution (ST4364)</h2>
+            <span class="text-[9px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">Static 10 Sec</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 120 120" class="w-24 h-24 shrink-0">
+              <path d="M60,60 L60,6 A54,54 0 0,1 91.74,103.69 Z" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+              <path d="M60,60 L91.74,103.69 A54,54 0 0,1 8.64,76.69 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+              <path d="M60,60 L8.64,76.69 A54,54 0 0,1 28.26,16.31 Z" fill="#065f46" stroke="#ffffff" stroke-width="1.5"/>
+              <path d="M60,60 L28.26,16.31 A54,54 0 0,1 60,6 Z" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+            </svg>
+            <div class="space-y-1 text-[10px] w-full">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-2.5 h-2.5 rounded-xs bg-[#16a34a] inline-block"></span>B2 Semi-imp. Grass</span>
+                <span class="font-black text-slate-900">40%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-2.5 h-2.5 rounded-xs bg-[#d97706] inline-block"></span>C1 Arable / Crop</span>
+                <span class="font-black text-slate-900">30%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-2.5 h-2.5 rounded-xs bg-[#065f46] inline-block"></span>A1 Broadleaved Wood</span>
+                <span class="font-black text-slate-900">20%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-2.5 h-2.5 rounded-xs bg-[#0284c7] inline-block"></span>A4 Scrub / Hedge</span>
+                <span class="font-black text-slate-900">10%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OS Square ST4364 Transect Schematic Map -->
+        <div class="border border-slate-300 rounded-xl p-2.5 bg-white">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-xs font-black uppercase tracking-wide text-slate-900">OS Square ST4364 Transect Map</h2>
+            <span class="text-[9px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">1 km &times; 1 km</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 180 140" class="w-32 h-24 shrink-0 border border-slate-200 rounded-lg bg-slate-50">
+              <line x1="60" y1="12" x2="60" y2="128" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+              <line x1="120" y1="12" x2="120" y2="128" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+              <line x1="20" y1="50" x2="160" y2="50" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+              <line x1="20" y1="90" x2="160" y2="90" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+              <rect x="20" y="12" width="140" height="116" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <line x1="55" y1="128" x2="55" y2="12" stroke="#059669" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="55" cy="128" r="3.5" fill="#059669"/>
+              <text x="24" y="124" font-size="7.5" font-weight="800" fill="#065f46">Start T1</text>
+              <line x1="125" y1="12" x2="125" y2="128" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="125" cy="12" r="3.5" fill="#2563eb"/>
+              <text x="128" y="21" font-size="7.5" font-weight="800" fill="#1e40af">Start T2</text>
+              <polygon points="169,16 166,25 169,23 172,25" fill="#0f172a"/>
+              <text x="166.5" y="14" font-size="7" font-weight="900" fill="#0f172a">N</text>
+            </svg>
+            <div class="space-y-1 text-[10px] text-slate-700">
+              <div class="flex items-center gap-1.5 font-bold"><span class="w-3 h-1 bg-emerald-600 inline-block rounded"></span> Transect 1: 81 birds (Late)</div>
+              <div class="flex items-center gap-1.5 font-bold"><span class="w-3 h-1 bg-blue-600 inline-block rounded"></span> Transect 2: 83 birds (Late)</div>
+              <div class="pt-1 border-t border-slate-200 text-[9px] text-slate-500">
+                <strong>Grid Ref:</strong> ST4364 (Congresbury)<br/>
+                <strong>Sections:</strong> 10 &times; 200 m (2.0 km total)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ranked Bird Species Clustered Bar Chart (Most Frequent to Least Frequent) -->
+      <div class="border border-slate-300 rounded-xl p-2.5 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <div>
+            <h2 class="text-xs font-black uppercase tracking-wide text-slate-900">Species Abundance Ranking (Most to Least Frequent)</h2>
+            <p id="chart-subtitle" class="text-[9px] text-slate-500">Clustered Early vs. Late side-by-side counts across all 32 species recorded in ST4364 (2026).</p>
+          </div>
+          <div id="chart-legend" class="flex items-center gap-2.5 text-[9px] font-bold">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-600 inline-block"></span>Early Visit (150)</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-blue-600 inline-block"></span>Late Visit (164)</span>
+          </div>
+        </div>
+        <div id="ranked-bar-chart" class="space-y-1"></div>
+      </div>
+    </div>
+
+    <!-- Page 1 Footer -->
+    <div class="pt-1.5 border-t border-slate-300 flex items-center justify-between text-[9.5px] font-semibold text-slate-500">
+      <span>ID Birding · BTO BBS Field Recorder v2.6</span>
+      <span>ST4364 Late Visit &amp; 2026 Comparison · Page 1 of 2</span>
+    </div>
+  </div>
+
+  <!-- PAGE 2: FULL DISTANCE-BAND & EARLY/LATE COMPARISON MATRIX -->
+  <div class="a4-page flex flex-col justify-between">
+    <div class="space-y-3">
+      <!-- Page 2 Compact Header -->
+      <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2">
+        <div>
+          <span class="text-[9.5px] font-black uppercase tracking-wider text-blue-700">ID Birding · Full Distance-Band &amp; Multi-Visit Matrix</span>
+          <h2 class="text-base font-black text-slate-900">ST4364 Complete Species, Distance Bands &amp; Early/Late Comparison</h2>
+        </div>
+        <span class="text-xs font-extrabold bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg">Early: 150 · Late: 164</span>
+      </div>
+
+      <!-- Full Results Table with Distance Bands + Early/Late Comparison -->
+      <div class="border border-slate-300 rounded-xl overflow-hidden">
+        <table class="w-full text-left border-collapse text-[9px]">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th rowspan="2" class="py-1 px-1.5 font-extrabold border-r border-slate-700">#</th>
+              <th rowspan="2" class="py-1 px-1.5 font-extrabold border-r border-slate-700">Species</th>
+              <th rowspan="2" class="py-1 px-1 text-center font-extrabold border-r border-slate-700">BTO</th>
+              <th colspan="5" class="py-0.5 px-1 text-center font-extrabold bg-emerald-950 border-r border-slate-700">Early Visit (29 Nov 2026)</th>
+              <th colspan="5" class="py-0.5 px-1 text-center font-extrabold bg-blue-950 border-r border-slate-700">Late Visit (Synthetic)</th>
+              <th rowspan="2" class="py-1 px-1.5 text-center font-black bg-emerald-900 border-r border-slate-700">Peak<br/><span class="text-[7.5px] font-normal">(Max)</span></th>
+              <th rowspan="2" class="py-1 px-1.5 text-center font-extrabold">&Delta;<br/><span class="text-[7.5px] font-normal">(L&minus;E)</span></th>
+            </tr>
+            <tr class="bg-slate-800 text-slate-200 text-[8px]">
+              <th class="py-0.5 px-1 text-center bg-emerald-900/70">1</th>
+              <th class="py-0.5 px-1 text-center bg-emerald-900/70">2</th>
+              <th class="py-0.5 px-1 text-center bg-emerald-900/70">3</th>
+              <th class="py-0.5 px-1 text-center bg-emerald-900/70 text-amber-300">F</th>
+              <th class="py-0.5 px-1 text-center bg-emerald-950 font-black border-r border-slate-700">Tot</th>
+              <th class="py-0.5 px-1 text-center bg-blue-900/70">1</th>
+              <th class="py-0.5 px-1 text-center bg-blue-900/70">2</th>
+              <th class="py-0.5 px-1 text-center bg-blue-900/70">3</th>
+              <th class="py-0.5 px-1 text-center bg-blue-900/70 text-amber-300">F</th>
+              <th class="py-0.5 px-1 text-center bg-blue-950 font-black border-r border-slate-700">Tot</th>
+            </tr>
+          </thead>
+          <tbody id="full-results-tbody" class="divide-y divide-slate-200"></tbody>
+          <tfoot>
+            <tr class="bg-slate-900 text-white font-black text-[9.5px]">
+              <td colspan="3" class="py-1.5 px-1.5 border-r border-slate-700">TOTALS (32 SPP.)</td>
+              <td id="tot-eb1" class="py-1.5 px-1 text-center text-emerald-300">0</td>
+              <td id="tot-eb2" class="py-1.5 px-1 text-center text-emerald-300">0</td>
+              <td id="tot-eb3" class="py-1.5 px-1 text-center text-emerald-300">0</td>
+              <td id="tot-ef" class="py-1.5 px-1 text-center text-amber-300">0</td>
+              <td id="tot-early" class="py-1.5 px-1 text-center bg-emerald-950 text-emerald-300 border-r border-slate-700">150</td>
+              <td id="tot-lb1" class="py-1.5 px-1 text-center text-sky-300">0</td>
+              <td id="tot-lb2" class="py-1.5 px-1 text-center text-sky-300">0</td>
+              <td id="tot-lb3" class="py-1.5 px-1 text-center text-sky-300">0</td>
+              <td id="tot-lf" class="py-1.5 px-1 text-center text-amber-300">0</td>
+              <td id="tot-late" class="py-1.5 px-1 text-center bg-blue-950 text-sky-300 border-r border-slate-700">164</td>
+              <td id="tot-peak" class="py-1.5 px-1.5 text-center bg-emerald-900 text-emerald-300 border-r border-slate-700">0</td>
+              <td class="py-1.5 px-1.5 text-center text-emerald-300">+14</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Mammals, Colonial Nesters & Field Notes -->
+      <div class="grid grid-cols-2 gap-3 text-[10.5px]">
+        <div class="border border-slate-300 rounded-xl p-3">
+          <div class="font-black uppercase text-[9.5px] tracking-wider text-slate-700 mb-1">Mammals &amp; Colonial Nesters (2026 Season)</div>
+          <p class="text-slate-700"><strong>Early Visit:</strong> No mammals or active colonies recorded.</p>
+          <p class="text-slate-700 mt-1"><strong>Late Visit:</strong> Rabbit (3, Sec 4 &amp; 7), Grey Squirrel (2, Sec 1 &amp; 9), Molehills (signs, Sec 2).</p>
+        </div>
+        <div class="border border-slate-300 rounded-xl p-3">
+          <div class="font-black uppercase text-[9.5px] tracking-wider text-slate-700 mb-1">Field &amp; Seasonal Change Notes</div>
+          <p class="text-slate-700">Combined 2026 summary comparing Early visit (29 Nov 2026 beta dataset) with synthetic Late visit. Summer breeding migrants (Swallow, Swift, Blackcap, Chiffchaff, Whitethroat) active along hedgerows and open grassland.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 2 Footer -->
+    <div class="pt-1.5 border-t border-slate-300 flex items-center justify-between text-[9.5px] font-semibold text-slate-500">
+      <span>ID Birding · BTO BBS Field Recorder v2.6</span>
+      <span>ST4364 2026 Annual &amp; Multi-Visit Summary · Page 2 of 2</span>
+    </div>
+  </div>
+
+  <script>
+    // Complete 32-species 2026 dataset with full Early & Late distance-band totals (1, 2, 3, F)
+    const SURVEY_SPECIES = [
+      { name: 'Woodpigeon',              code: 'WP', eb1: 2, eb2: 4, eb3: 7, ef: 21, early: 34, lb1: 3, lb2: 5, lb3: 6, lf: 16, late: 30 },
+      { name: 'Starling',                code: 'SG', eb1: 0, eb2: 0, eb3: 0, ef: 16, early: 16, lb1: 2, lb2: 4, lb3: 0, lf: 18, late: 24 },
+      { name: 'Blue Tit',                code: 'BT', eb1: 7, eb2: 6, eb3: 0, ef: 0,  early: 13, lb1: 9, lb2: 7, lb3: 0, lf: 0,  late: 16 },
+      { name: 'Black-headed Gull',       code: 'BH', eb1: 0, eb2: 0, eb3: 1, ef: 14, early: 15, lb1: 0, lb2: 0, lb3: 0, lf: 6,  late: 6  },
+      { name: 'House Sparrow',           code: 'HS', eb1: 4, eb2: 5, eb3: 0, ef: 0,  early: 9,  lb1: 5, lb2: 6, lb3: 0, lf: 0,  late: 11 },
+      { name: 'Robin',                   code: 'R.', eb1: 5, eb2: 3, eb3: 0, ef: 0,  early: 8,  lb1: 6, lb2: 3, lb3: 0, lf: 0,  late: 9  },
+      { name: 'Goldfinch',               code: 'GO', eb1: 1, eb2: 2, eb3: 0, ef: 3,  early: 6,  lb1: 2, lb2: 3, lb3: 0, lf: 4,  late: 9  },
+      { name: 'Wren',                    code: 'WR', eb1: 5, eb2: 2, eb3: 0, ef: 0,  early: 7,  lb1: 6, lb2: 2, lb3: 0, lf: 0,  late: 8  },
+      { name: 'Blackbird',               code: 'B.', eb1: 3, eb2: 3, eb3: 0, ef: 0,  early: 6,  lb1: 4, lb2: 3, lb3: 0, lf: 0,  late: 7  },
+      { name: 'Swallow',                 code: 'SL', eb1: 0, eb2: 0, eb3: 0, ef: 0,  early: 0,  lb1: 0, lb2: 0, lb3: 0, lf: 6,  late: 6  },
+      { name: 'Great Tit',               code: 'GT', eb1: 4, eb2: 1, eb3: 0, ef: 0,  early: 5,  lb1: 4, lb2: 2, lb3: 0, lf: 0,  late: 6  },
+      { name: 'Dunnock',                 code: 'D.', eb1: 3, eb2: 2, eb3: 0, ef: 0,  early: 5,  lb1: 3, lb2: 2, lb3: 0, lf: 0,  late: 5  },
+      { name: 'Swift',                   code: 'SI', eb1: 0, eb2: 0, eb3: 0, ef: 0,  early: 0,  lb1: 0, lb2: 0, lb3: 0, lf: 5,  late: 5  },
+      { name: 'Chiffchaff',              code: 'CC', eb1: 0, eb2: 0, eb3: 0, ef: 0,  early: 0,  lb1: 2, lb2: 2, lb3: 0, lf: 0,  late: 4  },
+      { name: 'Long-tailed Tit',         code: 'LT', eb1: 3, eb2: 0, eb3: 0, ef: 0,  early: 3,  lb1: 4, lb2: 0, lb3: 0, lf: 0,  late: 4  },
+      { name: 'Blackcap',                code: 'BC', eb1: 0, eb2: 0, eb3: 0, ef: 0,  early: 0,  lb1: 2, lb2: 1, lb3: 0, lf: 0,  late: 3  },
+      { name: 'Buzzard',                 code: 'BZ', eb1: 0, eb2: 0, eb3: 1, ef: 2,  early: 3,  lb1: 0, lb2: 0, lb3: 0, lf: 2,  late: 2  },
+      { name: 'Herring Gull',            code: 'HG', eb1: 0, eb2: 0, eb3: 0, ef: 3,  early: 3,  lb1: 0, lb2: 0, lb3: 0, lf: 2,  late: 2  },
+      { name: 'Carrion Crow',            code: 'C.', eb1: 0, eb2: 1, eb3: 0, ef: 1,  early: 2,  lb1: 0, lb2: 1, lb3: 0, lf: 2,  late: 3  },
+      { name: 'Jackdaw',                 code: 'JD', eb1: 0, eb2: 0, eb3: 1, ef: 1,  early: 2,  lb1: 0, lb2: 1, lb3: 0, lf: 2,  late: 3  },
+      { name: 'Magpie',                  code: 'MG', eb1: 0, eb2: 2, eb3: 0, ef: 0,  early: 2,  lb1: 1, lb2: 1, lb3: 0, lf: 0,  late: 2  },
+      { name: 'Song Thrush',             code: 'ST', eb1: 1, eb2: 1, eb3: 0, ef: 0,  early: 2,  lb1: 1, lb2: 2, lb3: 0, lf: 0,  late: 3  },
+      { name: 'Whitethroat',             code: 'WH', eb1: 0, eb2: 0, eb3: 0, ef: 0,  early: 0,  lb1: 1, lb2: 1, lb3: 0, lf: 0,  late: 2  },
+      { name: 'Collared Dove',           code: 'CD', eb1: 0, eb2: 1, eb3: 0, ef: 0,  early: 1,  lb1: 0, lb2: 2, lb3: 0, lf: 0,  late: 2  },
+      { name: 'Greenfinch',              code: 'GR', eb1: 0, eb2: 0, eb3: 0, ef: 1,  early: 1,  lb1: 1, lb2: 1, lb3: 0, lf: 0,  late: 2  },
+      { name: 'Goldcrest',               code: 'GC', eb1: 1, eb2: 0, eb3: 0, ef: 0,  early: 1,  lb1: 1, lb2: 0, lb3: 0, lf: 0,  late: 1  },
+      { name: 'Green Woodpecker',        code: 'G.', eb1: 0, eb2: 1, eb3: 0, ef: 0,  early: 1,  lb1: 0, lb2: 1, lb3: 0, lf: 0,  late: 1  },
+      { name: 'Lesser Black-backed Gull',code: 'LB', eb1: 0, eb2: 0, eb3: 0, ef: 1,  early: 1,  lb1: 0, lb2: 0, lb3: 0, lf: 1,  late: 1  },
+      { name: 'Pied Wagtail',            code: 'PW', eb1: 0, eb2: 0, eb3: 0, ef: 1,  early: 1,  lb1: 1, lb2: 0, lb3: 0, lf: 0,  late: 1  },
+      { name: 'Sparrowhawk',             code: 'SH', eb1: 0, eb2: 0, eb3: 0, ef: 1,  early: 1,  lb1: 0, lb2: 0, lb3: 0, lf: 1,  late: 1  },
+      { name: 'Stock Dove',              code: 'SD', eb1: 0, eb2: 0, eb3: 0, ef: 1,  early: 1,  lb1: 0, lb2: 0, lb3: 0, lf: 1,  late: 1  },
+      { name: 'Redwing',                 code: 'RE', eb1: 0, eb2: 1, eb3: 0, ef: 0,  early: 1,  lb1: 0, lb2: 0, lb3: 0, lf: 0,  late: 0  }
+    ];
+
+    // Mode 'visits' = Early vs Late Clustered | Mode 'bands' = Late Distance Bands Stacked
+    let chartMode = 'visits';
+
+    function toggleChartStackMode() {
+      chartMode = chartMode === 'visits' ? 'bands' : 'visits';
+      const btn = document.getElementById('toggle-chart-mode');
+      const sub = document.getElementById('chart-subtitle');
+      const leg = document.getElementById('chart-legend');
+
+      if (chartMode === 'visits') {
+        btn.textContent = 'Chart: Early vs Late Clustered';
+        sub.textContent = 'Clustered Early vs. Late side-by-side counts across all 32 species recorded in ST4364 (2026).';
+        leg.innerHTML = `
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-600 inline-block"></span>Early Visit (150)</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-blue-600 inline-block"></span>Late Visit (164)</span>
+        `;
+      } else {
+        btn.textContent = 'Chart: Late Distance Bands';
+        sub.textContent = 'Late visit species counts broken down by distance band (1, 2, 3, Flight).';
+        leg.innerHTML = `
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-600 inline-block"></span>1: 0–25m</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-sky-600 inline-block"></span>2: 25–100m</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-indigo-600 inline-block"></span>3: &gt;100m</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500 inline-block"></span>F: Flight</span>
+        `;
+      }
+      renderRankedBarChart();
+    }
+
+    function renderRankedBarChart() {
+      const container = document.getElementById('ranked-bar-chart');
+      if (chartMode === 'visits') {
+        const sorted = [...SURVEY_SPECIES].sort((a, b) => Math.max(b.early, b.late) - Math.max(a.early, a.late) || (b.early + b.late) - (a.early + a.late));
+        const maxSingle = Math.max(...sorted.map(s => Math.max(s.early, s.late)));
+        container.innerHTML = sorted.map(sp => {
+          const pE = (sp.early / maxSingle) * 100;
+          const pL = (sp.late / maxSingle) * 100;
+          return `
+            <div class="grid grid-cols-12 items-center gap-2 text-[8.5px] leading-none">
+              <div class="col-span-4 font-bold text-slate-800 truncate">
+                ${sp.name} <span class="text-slate-400 font-black">(${sp.code})</span>
+              </div>
+              <div class="col-span-7 space-y-0.5">
+                <div class="h-1.5 rounded-xs bg-slate-100 w-full overflow-hidden">
+                  <div style="width:${pE}%" class="h-full bg-emerald-600 rounded-xs"></div>
+                </div>
+                <div class="h-1.5 rounded-xs bg-slate-100 w-full overflow-hidden">
+                  <div style="width:${pL}%" class="h-full bg-blue-600 rounded-xs"></div>
+                </div>
+              </div>
+              <div class="col-span-1 text-right font-black text-slate-900 text-[8px] leading-tight">
+                <div class="text-emerald-700">${sp.early}</div>
+                <div class="text-blue-700">${sp.late}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const sorted = [...SURVEY_SPECIES].filter(s => s.late > 0).sort((a, b) => b.late - a.late);
+        const maxLate = sorted[0].late;
+        container.innerHTML = sorted.map(sp => {
+          const p1 = (sp.lb1 / maxLate) * 100;
+          const p2 = (sp.lb2 / maxLate) * 100;
+          const p3 = (sp.lb3 / maxLate) * 100;
+          const pf = (sp.lf / maxLate) * 100;
+          return `
+            <div class="grid grid-cols-12 items-center gap-2 text-[8.5px] leading-none">
+              <div class="col-span-4 font-bold text-slate-800 truncate">
+                ${sp.name} <span class="text-slate-400 font-black">(${sp.code})</span>
+              </div>
+              <div class="col-span-7">
+                <div class="h-2 flex rounded-xs overflow-hidden bg-slate-100 w-full">
+                  ${sp.lb1 ? `<div style="width:${p1}%" class="bg-emerald-600"></div>` : ''}
+                  ${sp.lb2 ? `<div style="width:${p2}%" class="bg-sky-600"></div>` : ''}
+                  ${sp.lb3 ? `<div style="width:${p3}%" class="bg-indigo-600"></div>` : ''}
+                  ${sp.lf  ? `<div style="width:${pf}%" class="bg-amber-500"></div>` : ''}
+                </div>
+              </div>
+              <div class="col-span-1 text-right font-black text-slate-900">${sp.late}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderFullTableAndSections() {
+      let sumEb1 = 0, sumEb2 = 0, sumEb3 = 0, sumEf = 0, sumEarly = 0;
+      let sumLb1 = 0, sumLb2 = 0, sumLb3 = 0, sumLf = 0, sumLate = 0, sumPeak = 0;
+
+      const tbody = document.getElementById('full-results-tbody');
+      tbody.innerHTML = SURVEY_SPECIES.map((sp, idx) => {
+        const peak = Math.max(sp.late, sp.early);
+        const diff = sp.late - sp.early;
+        sumEb1 += sp.eb1; sumEb2 += sp.eb2; sumEb3 += sp.eb3; sumEf += sp.ef; sumEarly += sp.early;
+        sumLb1 += sp.lb1; sumLb2 += sp.lb2; sumLb3 += sp.lb3; sumLf += sp.lf; sumLate += sp.late;
+        sumPeak += peak;
+
+        const fmt = (v, cls = 'text-slate-900 font-bold') => v > 0 ? `<span class="${cls}">${v}</span>` : `<span class="text-slate-300">&middot;</span>`;
+        const diffHtml = diff > 0
+          ? `<span class="text-emerald-700 font-extrabold">+${diff}</span>`
+          : diff < 0
+            ? `<span class="text-rose-600 font-extrabold">${diff}</span>`
+            : `<span class="text-slate-400">0</span>`;
+
+        return `
+          <tr class="${idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'}">
+            <td class="py-0.5 px-1.5 font-bold text-slate-400 border-r border-slate-200">${idx + 1}</td>
+            <td class="py-0.5 px-1.5 font-bold text-slate-900 border-r border-slate-200 whitespace-nowrap">${sp.name}</td>
+            <td class="py-0.5 px-1 text-center font-black text-slate-600 border-r border-slate-300">${sp.code}</td>
+            <td class="py-0.5 px-1 text-center bg-emerald-50/25">${fmt(sp.eb1, 'text-emerald-800 font-bold')}</td>
+            <td class="py-0.5 px-1 text-center bg-emerald-50/25">${fmt(sp.eb2, 'text-emerald-800 font-bold')}</td>
+            <td class="py-0.5 px-1 text-center bg-emerald-50/25">${fmt(sp.eb3, 'text-emerald-800 font-bold')}</td>
+            <td class="py-0.5 px-1 text-center bg-emerald-50/25">${fmt(sp.ef, 'text-amber-700 font-bold')}</td>
+            <td class="py-0.5 px-1 text-center font-extrabold text-emerald-950 bg-emerald-50/70 border-r border-slate-300">${sp.early}</td>
+            <td class="py-0.5 px-1 text-center bg-blue-50/25">${fmt(sp.lb1, 'text-blue-800 font-bold')}</td>
+            <td class="py-0.5 px-1 text-center bg-blue-50/25">${fmt(sp.lb2, 'text-blue-800 font-bold')}</td>
+            <td class="py-0.5 px-1 text-center bg-blue-50/25">${fmt(sp.lb3, 'text-blue-800 font-bold')}</td>
+            <td class="py-0.5 px-1 text-center bg-blue-50/25">${fmt(sp.lf, 'text-amber-700 font-bold')}</td>
+            <td class="py-0.5 px-1 text-center font-extrabold text-blue-950 bg-blue-50/70 border-r border-slate-300">${sp.late}</td>
+            <td class="py-0.5 px-1.5 text-center font-black text-slate-950 bg-emerald-100/60 border-r border-slate-200">${peak}</td>
+            <td class="py-0.5 px-1.5 text-center">${diffHtml}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tot-eb1').textContent = sumEb1;
+      document.getElementById('tot-eb2').textContent = sumEb2;
+      document.getElementById('tot-eb3').textContent = sumEb3;
+      document.getElementById('tot-ef').textContent = sumEf;
+      document.getElementById('tot-early').textContent = sumEarly;
+      document.getElementById('tot-lb1').textContent = sumLb1;
+      document.getElementById('tot-lb2').textContent = sumLb2;
+      document.getElementById('tot-lb3').textContent = sumLb3;
+      document.getElementById('tot-lf').textContent = sumLf;
+      document.getElementById('tot-late').textContent = sumLate;
+      document.getElementById('tot-peak').textContent = sumPeak;
+    }
+
+    renderRankedBarChart();
+    renderFullTableAndSections();
+  </script>
+</body>
+</html>
